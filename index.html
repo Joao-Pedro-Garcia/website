@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pizza Prime — A melhor pizza da cidade</title>
+  <meta name="description" content="Pizza Prime: ingredientes selecionados, massa artesanal e forno a lenha. Peça agora em Araguaína - TO." />
+  <meta name="theme-color" content="#0a0605" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Permanent+Marker&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/img/hero-pizza.webp" type="image/webp" />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ============ ÍCONES (sprite) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.7.3 2.8 2.8 0 0 0-.9 2.1 4.9 4.9 0 0 0 1 2.6 11.2 11.2 0 0 0 4.3 3.8c1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1l-.5-.4Z" fill="currentColor"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-scooter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="2.5"/><circle cx="18.5" cy="17" r="2.5"/><path d="M8 17h7l2-6h-3M14 5h2l2.5 9.5M3 13h6l2 4"/><rect x="2" y="7" width="7" height="5" rx="1"/></g></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></g></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star-fill" viewBox="0 0 24 24"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9L12 2.8Z" fill="currentColor"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c.6 3.2 4.8 5.6 4.8 10.6A4.8 4.8 0 0 1 12 17.5a4.4 4.4 0 0 1-4.6-4.3c0-2 1-3.3 2.1-4.4.2 1.4.8 2.4 1.8 2.9C10.4 8.5 11.4 4.6 12 2Z" fill="currentColor"/><path d="M6.2 12.8A6.6 6.6 0 0 0 12 22a6.8 6.8 0 0 0 6.9-6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3 15.2 3 8.9A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 9 2.3c0 6.3-9 11.6-9 11.6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 2.8 10.2l7.4 3 3 7.4 8.3-18.1ZM10.2 13.2l5.6-5.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#0a0605"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 2.8 9 2.4l1.9 4.5-2.2 1.6a12 12 0 0 0 6.8 6.8l1.6-2.2 4.5 1.9-.4 2.4A2.6 2.6 0 0 1 18.6 21 15.9 15.9 0 0 1 3 5.4a2.6 2.6 0 0 1 3.6-2.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></g></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a21 21 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H7.6v3h2.6V21h3.3Z" fill="currentColor"/></symbol>
+      <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" fill="currentColor"/></symbol>
+      <symbol id="i-chef" viewBox="0 0 24 24"><path d="M7 14v6h10v-6M7 17h10M6.5 14A4 4 0 0 1 7.6 6.2a4.5 4.5 0 0 1 8.8 0A4 4 0 0 1 17.5 14Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15Zm0 0 8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+
+      <!-- Ingredientes vetoriais (camada de parallax) -->
+      <symbol id="ing-tomato" viewBox="0 0 100 100">
+        <defs>
+          <radialGradient id="gTom" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#ff8a6b"/><stop offset=".35" stop-color="#e5301b"/><stop offset="1" stop-color="#7a0a05"/></radialGradient>
+          <radialGradient id="gTomIn" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#ffb199"/><stop offset=".6" stop-color="#f0452c"/><stop offset="1" stop-color="#b3160b"/></radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="46" fill="url(#gTom)"/>
+        <circle cx="50" cy="50" r="36" fill="url(#gTomIn)"/>
+        <g fill="#ffd2a8" opacity=".9"><ellipse cx="50" cy="30" rx="5" ry="8"/><ellipse cx="68" cy="45" rx="8" ry="5" transform="rotate(30 68 45)"/><ellipse cx="62" cy="68" rx="5" ry="8" transform="rotate(-30 62 68)"/><ellipse cx="38" cy="68" rx="5" ry="8" transform="rotate(30 38 68)"/><ellipse cx="32" cy="45" rx="8" ry="5" transform="rotate(-30 32 45)"/></g>
+        <circle cx="50" cy="50" r="9" fill="#ff7a5c"/>
+        <ellipse cx="36" cy="22" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-25 36 22)"/>
+      </symbol>
+      <symbol id="ing-basil" viewBox="0 0 100 60">
+        <defs><linearGradient id="gBas" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ed957"/><stop offset=".5" stop-color="#2f8a1f"/><stop offset="1" stop-color="#14460d"/></linearGradient></defs>
+        <path d="M4 32C20 6 62 0 96 26 66 54 22 58 4 32Z" fill="url(#gBas)"/>
+        <path d="M6 32C34 28 64 26 94 26" fill="none" stroke="#b9f29a" stroke-width="1.6" opacity=".7"/>
+        <path d="M30 30 40 16M50 28 60 12M30 31 40 44M52 29 62 44M70 27 76 18M70 27 76 38" stroke="#a9e58a" stroke-width="1" opacity=".5"/>
+      </symbol>
+      <symbol id="ing-olive" viewBox="0 0 60 60">
+        <defs><radialGradient id="gOl" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#6b6b6b"/><stop offset=".4" stop-color="#1b1b1b"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+        <circle cx="30" cy="30" r="26" fill="url(#gOl)"/><circle cx="30" cy="30" r="10" fill="#2a0d08"/><ellipse cx="20" cy="18" rx="7" ry="3" fill="#fff" opacity=".35" transform="rotate(-30 20 18)"/>
+      </symbol>
+      <symbol id="ing-pepperoni" viewBox="0 0 60 60">
+        <defs><radialGradient id="gPep" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#e2533a"/><stop offset=".7" stop-color="#a51d12"/><stop offset="1" stop-color="#5a0905"/></radialGradient></defs>
+        <circle cx="30" cy="30" r="27" fill="url(#gPep)"/>
+        <g fill="#f4a083" opacity=".55"><circle cx="20" cy="22" r="2.6"/><circle cx="38" cy="18" r="2"/><circle cx="40" cy="36" r="3"/><circle cx="24" cy="40" r="2.2"/><circle cx="31" cy="29" r="1.6"/></g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__inner">
+      <svg class="preloader__pizza" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="44" fill="#d98a3a"/><circle cx="50" cy="50" r="37" fill="#f5c04f"/>
+        <g fill="#c62014"><circle cx="38" cy="36" r="6"/><circle cx="62" cy="40" r="6"/><circle cx="46" cy="62" r="6"/><circle cx="66" cy="62" r="5"/><circle cx="32" cy="56" r="4.5"/></g>
+        <path d="M50 50 L50 6 A44 44 0 0 1 88 28 Z" fill="#0a0605"/>
+      </svg>
+      <span class="preloader__brand">Pizza Prime</span>
+      <span class="preloader__bar"><i></i></span>
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="logo" aria-label="Pizza Prime — início">
+        <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgCrust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#d9771c"/></linearGradient>
+            <linearGradient id="lgCheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f6a821"/></linearGradient>
+          </defs>
+          <path d="M6 14C24 2 46 4 60 18L28 60Z" fill="url(#lgCheese)"/>
+          <path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="url(#lgCrust)"/>
+          <path d="M22 46c0 4 2 8 1 12M38 34c1 3 0 6 1 9" stroke="#ffcf5a" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g>
+          <circle cx="20" cy="30" r="2" fill="#2e7d32"/><circle cx="44" cy="30" r="2" fill="#2e7d32"/>
+        </svg>
+        <span class="logo__text">Pizza<br /><em>Prime</em></span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a class="nav__link is-active" href="#inicio">Início</a></li>
+          <li><a class="nav__link" href="#cardapio">Cardápio</a></li>
+          <li><a class="nav__link" href="#promocoes">Promoções</a></li>
+          <li><a class="nav__link" href="#sobre">Sobre Nós</a></li>
+          <li><a class="nav__link" href="#avaliacoes">Avaliações</a></li>
+          <li><a class="nav__link" href="#contato">Contato</a></li>
+        </ul>
+        <div class="nav__mobile-extra">
+          <a class="btn btn--primary btn--block" href="#cardapio" data-close-nav><svg class="ico"><use href="#i-cart"/></svg> Peça Agora</a>
+          <p class="nav__mobile-info"><svg class="ico"><use href="#i-phone"/></svg> (63) 99234-5678 · Araguaína - TO</p>
+        </div>
+      </nav>
+
+      <div class="header__actions">
+        <button class="btn btn--primary btn--order" type="button" data-open-cart aria-label="Abrir carrinho">
+          <svg class="ico"><use href="#i-cart"/></svg>
+          <span class="btn__label">Peça Agora</span>
+          <span class="cart-count" data-cart-count aria-live="polite">0</span>
+        </button>
+        <a class="icon-btn icon-btn--wa" href="https://wa.me/5563992345678" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+          <svg class="ico"><use href="#i-whatsapp"/></svg>
+        </a>
+        <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" data-hero>
+      <!-- Camada 1: fundo + fogo -->
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__fire hero__fire--left"></div>
+        <div class="hero__fire hero__fire--right"></div>
+        <div class="hero__vignette"></div>
+        <div class="hero__spot"></div>
+      </div>
+      <!-- Camada 2: partículas / brasas -->
+      <canvas class="hero__embers" aria-hidden="true"></canvas>
+
+      <!-- Camada 3: ingredientes flutuantes -->
+      <div class="hero__ingredients" aria-hidden="true">
+        <svg class="ing ing--1" style="--d:-38"><use href="#ing-tomato"/></svg>
+        <svg class="ing ing--2" style="--d:26"><use href="#ing-basil"/></svg>
+        <svg class="ing ing--3" style="--d:-18"><use href="#ing-basil"/></svg>
+        <svg class="ing ing--4" style="--d:44"><use href="#ing-tomato"/></svg>
+        <svg class="ing ing--5" style="--d:-30"><use href="#ing-olive"/></svg>
+        <svg class="ing ing--6" style="--d:20"><use href="#ing-pepperoni"/></svg>
+        <svg class="ing ing--7" style="--d:52"><use href="#ing-basil"/></svg>
+        <svg class="ing ing--8" style="--d:-48"><use href="#ing-pepperoni"/></svg>
+      </div>
+
+      <div class="container hero__grid">
+        <!-- Camada 5: textos -->
+        <div class="hero__content" style="--d:-8">
+          <p class="hero__kicker reveal" data-reveal="blur"><svg class="ico"><use href="#i-flame"/></svg> Sabor que conquista!</p>
+          <h1 class="hero__title">
+            <span class="hero__line hero__line--1" data-split="chars">A MELHOR</span>
+            <span class="hero__line hero__line--2" data-split="chars" data-text="PIZZA">PIZZA</span>
+            <span class="hero__line hero__line--3" data-split="chars">DA CIDADE!</span>
+          </h1>
+          <p class="hero__lead reveal" data-reveal="blur" style="--delay:.9s">Ingredientes selecionados, massa artesanal de fermentação lenta e muito amor em cada fatia — direto do forno a lenha para a sua mesa.</p>
+          <div class="hero__ctas reveal" data-reveal="up" style="--delay:1.05s">
+            <a href="#cardapio" class="btn btn--primary btn--lg btn--magnetic">Ver Cardápio <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+            <a href="#promocoes" class="btn btn--ghost btn--lg">Promoções</a>
+          </div>
+          <ul class="hero__features reveal-group" data-stagger>
+            <li class="feature"><svg class="ico"><use href="#i-scooter"/></svg><span>Entrega<br />Rápida</span></li>
+            <li class="feature"><svg class="ico"><use href="#i-shield"/></svg><span>Pagamento<br />Seguro</span></li>
+            <li class="feature"><svg class="ico"><use href="#i-star"/></svg><span>Qualidade<br />Garantida</span></li>
+          </ul>
+        </div>
+
+        <!-- Camada 4: pizza -->
+        <div class="hero__stage" aria-hidden="false">
+          <div class="pizza" style="--d:18">
+            <div class="pizza__glow"></div>
+            <div class="pizza__float">
+              <div class="pizza__tilt">
+                <picture>
+                  <source srcset="assets/img/hero-pizza.webp" type="image/webp" />
+                  <img class="pizza__img" src="assets/img/hero-pizza.jpg" width="1600" height="824" alt="Pizza artesanal com pepperoni, tomate, azeitonas e manjericão, com uma fatia sendo levantada e o queijo derretido esticando" fetchpriority="high" />
+                </picture>
+                <div class="pizza__shine"></div>
+              </div>
+            </div>
+            <div class="pizza__shadow"></div>
+            <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="hero__badge reveal" data-reveal="pop" style="--delay:1.3s">
+            <strong>4.9</strong>
+            <span><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg></span>
+            <small>+2.300 avaliações</small>
+          </div>
+        </div>
+
+        <!-- Painel Nossos Sabores -->
+        <aside class="flavors glass reveal" data-reveal="right" style="--delay:.5s" aria-labelledby="flavors-title">
+          <h2 class="flavors__title" id="flavors-title">
+            <svg class="flavors__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14C24 2 46 4 60 18L28 60Z" fill="#f6b02b"/><path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="#d9771c"/><g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g></svg>
+            Nossos Sabores
+          </h2>
+          <ul class="flavors__list" data-flavors></ul>
+          <a href="#cardapio" class="btn btn--outline-gold btn--sm flavors__all">Ver Todos os Sabores <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+        </aside>
+      </div>
+
+      <a href="#cardapio" class="scroll-hint" aria-label="Rolar para o cardápio"><span></span></a>
+    </section>
+
+    <!-- ============ CARDÁPIO ============ -->
+    <section class="section menu" id="cardapio">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal" data-reveal="up">Cardápio Prime</p>
+          <h2 class="section-title" data-split="words">Escolha o seu <span class="text-fire">sabor favorito</span></h2>
+          <p class="section-sub reveal" data-reveal="blur">Massa de longa fermentação, molho de tomates italianos e queijos selecionados. Tudo assado a 450°C no forno a lenha.</p>
+        </header>
+
+        <div class="tabs reveal" data-reveal="up" role="tablist" aria-label="Categorias do cardápio">
+          <span class="tabs__indicator" aria-hidden="true"></span>
+          <button class="tabs__btn is-active" role="tab" aria-selected="true" data-cat="pizzas">Pizzas</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="especiais">Especiais</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="combos">Combos</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="bebidas">Bebidas</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="sobremesas">Sobremesas</button>
+        </div>
+
+        <div class="menu__grid" data-menu-grid role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROMOÇÃO ============ -->
+    <section class="section promo-section" id="promocoes">
+      <div class="container">
+        <article class="promo reveal" data-reveal="zoom">
+          <div class="promo__border" aria-hidden="true"></div>
+          <canvas class="promo__sparks" aria-hidden="true"></canvas>
+          <div class="promo__content">
+            <span class="promo__tag">Promoção Especial!</span>
+            <h2 class="promo__title" data-split="words">Pizza Grande <span class="promo__plus">+</span> Refrigerante 2L</h2>
+            <p class="promo__desc reveal" data-reveal="blur">Qualquer sabor tradicional, 8 fatias, com um refrigerante 2L bem gelado. Válido para delivery e retirada.</p>
+            <div class="promo__price reveal" data-reveal="pop" style="--delay:.3s">
+              <small>Por apenas:</small>
+              <span class="promo__value"><em>R$</em> 59<sup>,90</sup></span>
+              <s class="promo__old">De R$ 72,80</s>
+            </div>
+            <div class="promo__timer reveal" data-reveal="up" style="--delay:.45s" aria-label="Tempo restante da promoção">
+              <span>Termina em</span>
+              <div class="timer" data-countdown>
+                <b data-h>00</b><i>:</i><b data-m>00</b><i>:</i><b data-s>00</b>
+              </div>
+            </div>
+            <button class="btn btn--primary btn--lg btn--magnetic promo__cta reveal" data-reveal="up" style="--delay:.6s" data-add="combo-prime">
+              <svg class="ico"><use href="#i-cart"/></svg> Quero essa promoção
+            </button>
+          </div>
+          <div class="promo__visual" data-parallax-mouse>
+            <div class="promo__halo"></div>
+            <img class="promo__pizza" src="assets/img/hero-pizza.webp" alt="" loading="lazy" decoding="async" width="1600" height="824" />
+            <svg class="promo__bottle" viewBox="0 0 120 320" aria-label="Refrigerante 2 litros" role="img">
+              <defs>
+                <linearGradient id="gBottle" x1="0" x2="1"><stop offset="0" stop-color="#1a0503"/><stop offset=".25" stop-color="#5a1408"/><stop offset=".5" stop-color="#2a0804"/><stop offset=".8" stop-color="#140302"/><stop offset="1" stop-color="#3b0d06"/></linearGradient>
+                <linearGradient id="gLabel" x1="0" x2="1"><stop offset="0" stop-color="#8f0d08"/><stop offset=".45" stop-color="#e3261b"/><stop offset="1" stop-color="#7a0905"/></linearGradient>
+                <linearGradient id="gGloss" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              </defs>
+              <rect x="44" y="4" width="32" height="18" rx="4" fill="#c4130b"/>
+              <rect x="44" y="9" width="32" height="2" fill="#7d0905"/><rect x="44" y="14" width="32" height="2" fill="#7d0905"/>
+              <path d="M48 22h24v18c0 14 30 26 30 58v196c0 12-8 20-20 20H38c-12 0-20-8-20-20V98c0-32 30-44 30-58V22Z" fill="url(#gBottle)"/>
+              <path d="M18 132h84v76H18z" fill="url(#gLabel)"/>
+              <text x="60" y="168" text-anchor="middle" font-family="Kaushan Script, cursive" font-size="26" fill="#fff">Prime</text>
+              <text x="60" y="192" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" fill="#ffd9a0" letter-spacing="2">REFRI 2L</text>
+              <path d="M30 60c-6 14-6 220 0 236" stroke="url(#gGloss)" stroke-width="8" fill="none" opacity=".7"/>
+              <g fill="#fff" opacity=".55"><circle cx="40" cy="240" r="2"/><circle cx="70" cy="262" r="1.5"/><circle cx="84" cy="228" r="2.2"/><circle cx="52" cy="280" r="1.4"/><circle cx="78" cy="110" r="1.6"/></g>
+            </svg>
+            <div class="promo__bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </article>
+
+        <div class="mini-promos reveal-group" data-stagger>
+          <article class="mini-promo">
+            <span class="mini-promo__day">Terça</span>
+            <h3>Terça em Dobro</h3>
+            <p>Na compra de uma pizza grande, a segunda sai pela metade do preço.</p>
+          </article>
+          <article class="mini-promo">
+            <span class="mini-promo__day">Quinta</span>
+            <h3>Borda Recheada Grátis</h3>
+            <p>Catupiry ou cheddar na borda, sem custo, em qualquer pizza.</p>
+          </article>
+          <article class="mini-promo">
+            <span class="mini-promo__day">Domingo</span>
+            <h3>Combo Família</h3>
+            <p>2 pizzas grandes + refri 2L por R$ 109,90. Perfeito para reunir todo mundo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="section about" id="sobre">
+      <div class="container about__grid">
+        <figure class="about__media reveal" data-reveal="left">
+          <div class="about__frame" data-tilt>
+            <img src="assets/img/oven-pizza.webp" alt="Pizza saindo do forno de pedra a lenha em uma pá de madeira" loading="lazy" decoding="async" width="861" height="556" data-speed="-0.06" />
+            <span class="about__flames" aria-hidden="true"></span>
+          </div>
+          <figcaption class="about__chip glass"><svg class="ico"><use href="#i-flame"/></svg> Forno a lenha · 450°C</figcaption>
+        </figure>
+        <div class="about__content">
+          <p class="script-kicker reveal" data-reveal="up">Sobre a Pizza Prime <svg class="ico heart-beat"><use href="#i-heart"/></svg></p>
+          <h2 class="section-title section-title--left" data-split="words">Mais que uma pizza, <span class="text-fire">uma experiência!</span></h2>
+          <p class="reveal" data-reveal="blur">Aqui na Pizza Prime, cada pizza é feita com ingredientes de alta qualidade, massa artesanal descansada por 48 horas e muito amor, para você e sua família aproveitarem o melhor sabor.</p>
+          <p class="reveal" data-reveal="blur" style="--delay:.1s">Nascemos em Araguaína com uma ideia simples: tratar a pizza como alta gastronomia, sem perder o calor de uma noite com quem você gosta.</p>
+          <ul class="stats reveal-group" data-stagger>
+            <li><strong data-count="12">0</strong><span>anos de forno</span></li>
+            <li><strong data-count="48" data-suffix="h">0</strong><span>de fermentação</span></li>
+            <li><strong data-count="150" data-suffix="k+">0</strong><span>pizzas entregues</span></li>
+          </ul>
+          <div class="about__pillars reveal-group" data-stagger>
+            <div class="pillar"><svg class="ico"><use href="#i-chef"/></svg><span>Pizzaiolos certificados</span></div>
+            <div class="pillar"><svg class="ico"><use href="#i-leaf"/></svg><span>Ingredientes frescos</span></div>
+          </div>
+          <a href="#avaliacoes" class="btn btn--primary reveal" data-reveal="up">Saiba Mais <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVALIAÇÕES ============ -->
+    <section class="section reviews" id="avaliacoes">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow reveal" data-reveal="up">Avaliações</p>
+          <h2 class="section-title" data-split="words">Quem prova, <span class="text-fire">volta sempre</span></h2>
+          <div class="rating reveal" data-reveal="pop">
+            <strong data-count="4.9" data-decimals="1">0</strong>
+            <div>
+              <span class="rating__stars"><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg></span>
+              <small>média de 2.300+ avaliações</small>
+            </div>
+          </div>
+        </header>
+      </div>
+      <div class="marquee reveal" data-reveal="up" data-reviews>
+        <div class="marquee__row" data-row="0"></div>
+        <div class="marquee__row marquee__row--reverse" data-row="1"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTATO + NEWSLETTER ============ -->
+    <section class="section contact" id="contato">
+      <div class="container contact__grid">
+        <div class="contact__info">
+          <p class="eyebrow eyebrow--left reveal" data-reveal="up">Contato</p>
+          <h2 class="section-title section-title--left" data-split="words">Fome? <span class="text-fire">A gente resolve.</span></h2>
+          <ul class="contact__list reveal-group" data-stagger>
+            <li class="contact__item glass">
+              <span class="contact__icon"><svg class="ico"><use href="#i-pin"/></svg></span>
+              <div><strong>Endereço</strong><span>Av. Cônego João Lima, 1500 — Centro, Araguaína - TO</span></div>
+            </li>
+            <li class="contact__item glass">
+              <span class="contact__icon"><svg class="ico"><use href="#i-phone"/></svg></span>
+              <div><strong>Telefone / WhatsApp</strong><a href="tel:+5563992345678">(63) 99234-5678</a></div>
+            </li>
+            <li class="contact__item glass">
+              <span class="contact__icon"><svg class="ico"><use href="#i-clock"/></svg></span>
+              <div><strong>Horário</strong><span>Ter a Dom · 18h às 23h30</span><em class="open-status" data-open-status></em></div>
+            </li>
+          </ul>
+          <div class="map reveal" data-reveal="up">
+            <iframe title="Mapa: Araguaína - TO" src="https://maps.google.com/maps?q=Aragua%C3%ADna%20TO&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <aside class="newsletter glass reveal" data-reveal="right">
+          <div class="newsletter__glow" aria-hidden="true"></div>
+          <h3 class="newsletter__title"><svg class="ico newsletter__plane"><use href="#i-send"/></svg> Fique por dentro!</h3>
+          <p>Receba nossas promoções e novidades em primeira mão — e ganhe <strong>10% OFF</strong> no primeiro pedido.</p>
+          <form class="newsletter__form" novalidate data-newsletter>
+            <label class="sr-only" for="nl-email">Seu e-mail</label>
+            <input id="nl-email" type="email" name="email" placeholder="Seu e-mail aqui..." autocomplete="email" required />
+            <button class="btn btn--primary btn--sm" type="submit"><span>Inscrever-se</span> <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></button>
+            <p class="newsletter__msg" role="status" aria-live="polite"></p>
+          </form>
+          <div class="newsletter__success" aria-hidden="true">
+            <svg viewBox="0 0 52 52" class="checkmark"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="m14 27 8 8 16-17"/></svg>
+            <strong>Inscrição confirmada!</strong>
+            <span>Seu cupom <b>PRIME10</b> chega no seu e-mail.</span>
+          </div>
+          <div class="social">
+            <span>Siga-nos nas redes:</span>
+            <div class="social__list">
+              <a href="#" class="icon-btn" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+              <a href="#" class="icon-btn" aria-label="Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a>
+              <a href="https://wa.me/5563992345678" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
+              <a href="#" class="icon-btn" aria-label="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__line" aria-hidden="true"></div>
+    <div class="container footer__inner">
+      <a href="#inicio" class="logo logo--sm" aria-label="Pizza Prime — voltar ao início">
+        <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14C24 2 46 4 60 18L28 60Z" fill="url(#lgCheese)"/><path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="url(#lgCrust)"/><g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g></svg>
+        <span class="logo__text">Pizza<br /><em>Prime</em></span>
+      </a>
+      <p class="footer__tagline">Sabor, qualidade e paixão por pizza!</p>
+      <nav class="footer__nav" aria-label="Rodapé">
+        <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#promocoes">Promoções</a><a href="#sobre">Sobre Nós</a><a href="#contato">Contato</a>
+      </nav>
+      <div class="footer__contact">
+        <span><svg class="ico ico--red"><use href="#i-pin"/></svg> Araguaína - TO</span>
+        <a href="tel:+5563992345678"><svg class="ico ico--red"><use href="#i-phone"/></svg> (63) 99234-5678</a>
+      </div>
+      <a class="icon-btn icon-btn--wa" href="https://wa.me/5563992345678" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
+    </div>
+    <p class="footer__copy">© <span data-year></span> Pizza Prime. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- ============ FLUTUANTES ============ -->
+  <a class="fab fab--wa" href="https://wa.me/5563992345678?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+    <svg class="ico"><use href="#i-whatsapp"/></svg>
+    <span class="fab__tooltip">Peça pelo WhatsApp!</span>
+  </a>
+  <button class="fab fab--cart" type="button" data-open-cart aria-label="Abrir carrinho">
+    <svg class="ico"><use href="#i-bag"/></svg>
+    <span class="cart-count" data-cart-count>0</span>
+  </button>
+  <button class="fab fab--top" type="button" aria-label="Voltar ao topo" data-to-top>
+    <svg class="fab__ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/></svg>
+    <svg class="ico"><use href="#i-arrow-up"/></svg>
+  </button>
+
+  <!-- ============ CARRINHO ============ -->
+  <div class="cart-overlay" data-close-cart></div>
+  <aside class="cart" aria-label="Carrinho" aria-hidden="true" tabindex="-1">
+    <header class="cart__head">
+      <h2><svg class="ico"><use href="#i-bag"/></svg> Seu pedido <span class="cart__count-label" data-cart-count-label></span></h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Fechar carrinho"><svg class="ico"><use href="#i-close"/></svg></button>
+    </header>
+    <div class="cart__free" data-free-ship>
+      <p></p><span class="cart__free-bar"><i></i></span>
+    </div>
+    <ul class="cart__items" data-cart-items></ul>
+    <div class="cart__empty" data-cart-empty>
+      <svg viewBox="0 0 100 100" class="cart__empty-pizza" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 7"/><path d="M50 50 22 22a40 40 0 0 1 56 0Z" fill="currentColor" opacity=".25"/></svg>
+      <strong>Seu carrinho está vazio</strong>
+      <span>Que tal começar por uma Calabresa?</span>
+      <a href="#cardapio" class="btn btn--primary btn--sm" data-close-cart>Ver cardápio</a>
+    </div>
+    <footer class="cart__foot">
+      <dl class="cart__sum">
+        <div><dt>Subtotal</dt><dd data-subtotal>R$ 0,00</dd></div>
+        <div><dt>Entrega</dt><dd data-delivery>R$ 0,00</dd></div>
+        <div class="cart__total"><dt>Total</dt><dd data-total>R$ 0,00</dd></div>
+      </dl>
+      <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout><svg class="ico"><use href="#i-whatsapp"/></svg> Finalizar pedido</button>
+      <button class="cart__clear" type="button" data-clear-cart>Esvaziar carrinho</button>
+    </footer>
+  </aside>
+
+  <div class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/effects.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/menu.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
