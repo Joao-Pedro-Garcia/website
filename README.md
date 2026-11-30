@@ -42,6 +42,5 @@ assets/img/         Imagens otimizadas (WebP)
 ## Pendências
 
 - Logo: a imagem atual foi recortada da arte de referência, em baixa resolução. Troque `assets/img/logo-dom-fornelli.webp` pelo arquivo original (PNG com fundo transparente).
-- Horário: o site diz só "Abrimos às 19h". Informe os dias para completar.
 - Preços e fotos de Portuguesa, 4 Queijos e Moda da Casa; bebidas e outros itens, se quiser no cardápio.
 - Taxa de entrega: hoje o carrinho diz "Combinar no WhatsApp".

@@ -60,6 +60,19 @@
     map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
   }
 
+  /* ---------- Aberto / fechado agora (horário de Araguaína, UTC-3) ---------- */
+  function initOpenStatus() {
+    const el = $("[data-open-status]");
+    const hours = PP.config.hours;
+    if (!el || !hours) return;
+    const now = new Date(Date.now() - 3 * 3600 * 1000); // Araguaína não tem horário de verão
+    const range = hours[now.getUTCDay()];
+    const h = now.getUTCHours() + now.getUTCMinutes() / 60;
+    const open = range && h >= range[0] && h < range[1];
+    el.textContent = open ? "Aberto agora" : "Fechado agora";
+    el.classList.add(open ? "is-open" : "is-closed");
+  }
+
   /* ---------- Dica do WhatsApp ---------- */
   function initWaHint() {
     const fab = $(".fab--wa");
@@ -85,6 +98,7 @@
     initNav();
     initScrollSpy();
     initWaHint();
+    initOpenStatus();
 
     const heroImg = $(".pizza__img");
     let done = false;

@@ -15,6 +15,9 @@
     name: "Pizzaria Dom Fornelli",
     whatsapp: "5563991309572",
     instagram: "https://www.instagram.com/pizzariadomfornelli/",
+    /* Horário: dia da semana (0 = domingo ... 6 = sábado) => [abre, fecha] em horas.
+       Segunda (1) fechado. */
+    hours: { 0: [19, 23], 2: [19, 23], 3: [19, 23], 4: [19, 23], 5: [19, 23], 6: [19, 23] },
   };
 
   /* Sabores exibidos no painel "Nossos Sabores" (ids do cardápio) */
