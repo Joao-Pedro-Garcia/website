@@ -1,5 +1,5 @@
 /* =========================================================
-   PIZZA PRIME — layout.css
+   PIZZARIA DOM FORNELLI — layout.css
    Header, hero, seções, rodapé e responsividade
    ========================================================= */
 
@@ -34,19 +34,20 @@
 
 .header__inner { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
-.logo { display: inline-flex; align-items: center; gap: 8px; flex: none; }
-.logo__icon { width: 58px; height: 58px; filter: drop-shadow(0 4px 10px rgba(255, 120, 20, 0.35)); transition: transform .6s var(--ease-spring); }
-.logo:hover .logo__icon { transform: rotate(-14deg) scale(1.08); }
+.logo { display: inline-flex; align-items: center; gap: 12px; flex: none; }
+.logo__icon { width: 62px; height: auto; object-fit: contain; filter: drop-shadow(0 4px 12px rgba(255, 120, 20, 0.45)); transition: transform .6s var(--ease-spring), width .4s var(--ease-out); }
+.logo:hover .logo__icon { transform: rotate(-8deg) scale(1.08); }
 .logo__text {
-  font-family: var(--f-script);
-  font-size: 1.55rem;
-  line-height: .9;
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -.01em;
   color: #fff;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
 }
-.logo__text em { font-style: normal; display: inline-block; padding-left: 10px; position: relative; }
-.logo__text em::after { content: ""; position: absolute; left: 12px; right: -6px; bottom: -4px; height: 2px; background: var(--grad-gold); border-radius: 2px; box-shadow: var(--glow-gold); }
-.header.is-scrolled .logo__icon { width: 48px; height: 48px; }
+.logo__text em { display: block; font-style: normal; font-weight: 500; font-size: .82em; letter-spacing: .02em; color: rgba(255, 255, 255, .88); margin-top: 3px; }
+.header.is-scrolled .logo__icon { width: 52px; }
 
 .nav__list { display: flex; gap: clamp(14px, 2.4vw, 40px); }
 .nav__link {
@@ -241,8 +242,8 @@
 .hero__stage { position: relative; z-index: 3; align-self: stretch; display: grid; place-items: center; }
 .pizza {
   position: relative;
-  width: 150%;
-  margin-left: -32%;
+  width: 112%;
+  margin-left: -8%;
   margin-top: 4%;
   transform: translate3d(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px + var(--scroll, 0) * 0.14px), 0);
 }
@@ -255,8 +256,8 @@
 }
 .pizza__img {
   width: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 52% 54% at 52% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 52% 54% at 52% 50%, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
   filter: saturate(1.12) contrast(1.06) drop-shadow(0 30px 40px rgba(0, 0, 0, 0.6));
 }
 .pizza__shine { /* reflexo de luz deslizando */
@@ -391,7 +392,7 @@
   box-shadow: 0 0 18px rgba(255, 40, 20, 0.7);
 }
 .footer__inner { display: flex; align-items: center; flex-wrap: wrap; gap: 20px 34px; }
-.logo--sm .logo__icon { width: 50px; height: 50px; }
+.logo--sm .logo__icon { width: 54px; }
 .logo--sm .logo__text { font-size: 1.35rem; }
 .footer__tagline { padding-left: 30px; border-left: 1px solid rgba(255, 255, 255, 0.15); color: var(--muted); font-size: .9rem; }
 .footer__nav { display: flex; flex-wrap: wrap; margin-left: auto; }
@@ -414,7 +415,7 @@
   .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
   .flavors { grid-column: 1 / -1; }
   .flavors__list { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px 12px; }
-  .pizza { width: 140%; margin-left: -30%; }
+  .pizza { width: 100%; margin-left: 0; }
 }
 
 @media (max-width: 1024px) {
@@ -458,8 +459,8 @@
 /* ---------- Experiência mobile própria ---------- */
 @media (max-width: 760px) {
   :root { --header-h: 66px; }
-  .logo__icon { width: 46px; height: 46px; }
-  .logo__text { font-size: 1.3rem; }
+  .logo__icon { width: 46px; }
+  .logo__text { font-size: 1.15rem; }
   .header__actions { gap: 10px; }
   .header__actions .icon-btn--wa { display: none; }
   .btn--order { --bh: 44px; }
@@ -473,7 +474,7 @@
   .hero__line--2 { font-size: clamp(5rem, 27vw, 7.5rem); }
   .hero__line--3 { font-size: clamp(1.9rem, 9vw, 2.7rem); }
   .hero__stage { order: 3; margin: -8% calc(var(--gutter) * -1) -4%; }
-  .pizza { width: 128%; margin-left: -10%; margin-top: 0; }
+  .pizza { width: 104%; margin-left: -2%; margin-top: 0; }
   .hero__badge { left: auto; right: var(--gutter); bottom: 6%; padding: 8px 12px; }
   .hero__badge strong { font-size: 1.5rem; }
   .hero__lead { order: 4; }

@@ -1,5 +1,5 @@
 /* =========================================================
-   PIZZA PRIME — effects.js
+   PIZZARIA DOM FORNELLI — effects.js
    Split text, revelação no scroll, parallax (mouse + scroll),
    tilt, botões magnéticos, ripple, brasas em canvas, contadores
    ========================================================= */

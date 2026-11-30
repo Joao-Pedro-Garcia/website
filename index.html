@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Pizza Prime — A melhor pizza da cidade</title>
-  <meta name="description" content="Pizza Prime: ingredientes selecionados, massa artesanal e forno a lenha. Peça agora em Araguaína - TO." />
+  <title>Pizzaria Dom Fornelli</title>
+  <meta name="description" content="Pizzaria Dom Fornelli: pizzas quadradas com ingredientes selecionados e massa artesanal. Av. São Judas Tadeu, 426, Araguaína - TO. Peça pelo WhatsApp (63) 99130-9572." />
   <meta name="theme-color" content="#0a0605" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Permanent+Marker&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="preload" as="image" href="assets/img/hero-pizza.webp" type="image/webp" />
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="assets/img/hero-pizzas.webp" type="image/webp" />
+  <link rel="icon" href="assets/img/favicon.png" type="image/png" />
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/layout.css" />
@@ -88,7 +88,7 @@
         <g fill="#c62014"><circle cx="38" cy="36" r="6"/><circle cx="62" cy="40" r="6"/><circle cx="46" cy="62" r="6"/><circle cx="66" cy="62" r="5"/><circle cx="32" cy="56" r="4.5"/></g>
         <path d="M50 50 L50 6 A44 44 0 0 1 88 28 Z" fill="#0a0605"/>
       </svg>
-      <span class="preloader__brand">Pizza Prime</span>
+      <span class="preloader__brand">Dom Fornelli</span>
       <span class="preloader__bar"><i></i></span>
     </div>
   </div>
@@ -98,19 +98,9 @@
   <!-- ============ HEADER ============ -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="#inicio" class="logo" aria-label="Pizza Prime — início">
-        <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true">
-          <defs>
-            <linearGradient id="lgCrust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf6b"/><stop offset="1" stop-color="#d9771c"/></linearGradient>
-            <linearGradient id="lgCheese" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f6a821"/></linearGradient>
-          </defs>
-          <path d="M6 14C24 2 46 4 60 18L28 60Z" fill="url(#lgCheese)"/>
-          <path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="url(#lgCrust)"/>
-          <path d="M22 46c0 4 2 8 1 12M38 34c1 3 0 6 1 9" stroke="#ffcf5a" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g>
-          <circle cx="20" cy="30" r="2" fill="#2e7d32"/><circle cx="44" cy="30" r="2" fill="#2e7d32"/>
-        </svg>
-        <span class="logo__text">Pizza<br /><em>Prime</em></span>
+      <a href="#inicio" class="logo" aria-label="Pizzaria Dom Fornelli — início">
+        <img class="logo__icon" src="assets/img/logo-dom-fornelli.webp" alt="" width="160" height="149" />
+        <span class="logo__text">Dom Fornelli<em>Pizzaria</em></span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Navegação principal">
@@ -124,7 +114,7 @@
         </ul>
         <div class="nav__mobile-extra">
           <a class="btn btn--primary btn--block" href="#cardapio" data-close-nav><svg class="ico"><use href="#i-cart"/></svg> Peça Agora</a>
-          <p class="nav__mobile-info"><svg class="ico"><use href="#i-phone"/></svg> (63) 99234-5678 · Araguaína - TO</p>
+          <p class="nav__mobile-info"><svg class="ico"><use href="#i-phone"/></svg> (63) 99130-9572 · Araguaína - TO</p>
         </div>
       </nav>
 
@@ -134,7 +124,7 @@
           <span class="btn__label">Peça Agora</span>
           <span class="cart-count" data-cart-count aria-live="polite">0</span>
         </button>
-        <a class="icon-btn icon-btn--wa" href="https://wa.me/5563992345678" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+        <a class="icon-btn icon-btn--wa" href="https://wa.me/5563991309572" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
           <svg class="ico"><use href="#i-whatsapp"/></svg>
         </a>
         <button class="burger" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
@@ -148,41 +138,37 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="inicio" data-hero>
-      <!-- Camada 1: fundo + fogo -->
       <div class="hero__bg" aria-hidden="true">
         <div class="hero__fire hero__fire--left"></div>
         <div class="hero__fire hero__fire--right"></div>
         <div class="hero__vignette"></div>
         <div class="hero__spot"></div>
       </div>
-      <!-- Camada 2: partículas / brasas -->
       <canvas class="hero__embers" aria-hidden="true"></canvas>
 
-      <!-- Camada 3: ingredientes flutuantes -->
       <div class="hero__ingredients" aria-hidden="true">
         <svg class="ing ing--1" style="--d:-38"><use href="#ing-tomato"/></svg>
         <svg class="ing ing--2" style="--d:26"><use href="#ing-basil"/></svg>
         <svg class="ing ing--3" style="--d:-18"><use href="#ing-basil"/></svg>
         <svg class="ing ing--4" style="--d:44"><use href="#ing-tomato"/></svg>
         <svg class="ing ing--5" style="--d:-30"><use href="#ing-olive"/></svg>
-        <svg class="ing ing--6" style="--d:20"><use href="#ing-pepperoni"/></svg>
+        <svg class="ing ing--6" style="--d:20"><use href="#ing-tomato"/></svg>
         <svg class="ing ing--7" style="--d:52"><use href="#ing-basil"/></svg>
-        <svg class="ing ing--8" style="--d:-48"><use href="#ing-pepperoni"/></svg>
+        <svg class="ing ing--8" style="--d:-48"><use href="#ing-tomato"/></svg>
       </div>
 
       <div class="container hero__grid">
-        <!-- Camada 5: textos -->
         <div class="hero__content" style="--d:-8">
           <p class="hero__kicker reveal" data-reveal="blur"><svg class="ico"><use href="#i-flame"/></svg> Sabor que conquista!</p>
           <h1 class="hero__title">
             <span class="hero__line hero__line--1" data-split="chars">A MELHOR</span>
-            <span class="hero__line hero__line--2" data-split="chars" data-text="PIZZA">PIZZA</span>
+            <span class="hero__line hero__line--2" data-split="chars">PIZZA</span>
             <span class="hero__line hero__line--3" data-split="chars">DA CIDADE!</span>
           </h1>
-          <p class="hero__lead reveal" data-reveal="blur" style="--delay:.9s">Ingredientes selecionados, massa artesanal de fermentação lenta e muito amor em cada fatia — direto do forno a lenha para a sua mesa.</p>
+          <p class="hero__lead reveal" data-reveal="blur" style="--delay:.9s">Ingredientes selecionados, massa artesanal e muito amor em cada fatia!</p>
           <div class="hero__ctas reveal" data-reveal="up" style="--delay:1.05s">
             <a href="#cardapio" class="btn btn--primary btn--lg btn--magnetic">Ver Cardápio <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
-            <a href="#promocoes" class="btn btn--ghost btn--lg">Promoções</a>
+            <a href="https://wa.me/5563991309572" target="_blank" rel="noopener" class="btn btn--ghost btn--lg"><svg class="ico"><use href="#i-whatsapp"/></svg> WhatsApp</a>
           </div>
           <ul class="hero__features reveal-group" data-stagger>
             <li class="feature"><svg class="ico"><use href="#i-scooter"/></svg><span>Entrega<br />Rápida</span></li>
@@ -191,15 +177,14 @@
           </ul>
         </div>
 
-        <!-- Camada 4: pizza -->
-        <div class="hero__stage" aria-hidden="false">
+        <div class="hero__stage">
           <div class="pizza" style="--d:18">
             <div class="pizza__glow"></div>
             <div class="pizza__float">
               <div class="pizza__tilt">
                 <picture>
-                  <source srcset="assets/img/hero-pizza.webp" type="image/webp" />
-                  <img class="pizza__img" src="assets/img/hero-pizza.jpg" width="1600" height="824" alt="Pizza artesanal com pepperoni, tomate, azeitonas e manjericão, com uma fatia sendo levantada e o queijo derretido esticando" fetchpriority="high" />
+                  <source srcset="assets/img/hero-pizzas.webp" type="image/webp" />
+                  <img class="pizza__img" src="assets/img/hero-pizzas.jpg" width="924" height="824" alt="Duas pizzas quadradas da Dom Fornelli nas caixas de entrega, uma de calabresa e outra de queijo com tomate e azeitonas" fetchpriority="high" />
                 </picture>
                 <div class="pizza__shine"></div>
               </div>
@@ -207,14 +192,13 @@
             <div class="pizza__shadow"></div>
             <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
           </div>
-          <div class="hero__badge reveal" data-reveal="pop" style="--delay:1.3s">
-            <strong>4.9</strong>
+          <a class="hero__badge reveal" data-reveal="pop" style="--delay:1.3s" href="#avaliacoes">
+            <strong>4,9</strong>
             <span><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg></span>
-            <small>+2.300 avaliações</small>
-          </div>
+            <small>120 avaliações no Google</small>
+          </a>
         </div>
 
-        <!-- Painel Nossos Sabores -->
         <aside class="flavors glass reveal" data-reveal="right" style="--delay:.5s" aria-labelledby="flavors-title">
           <h2 class="flavors__title" id="flavors-title">
             <svg class="flavors__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14C24 2 46 4 60 18L28 60Z" fill="#f6b02b"/><path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="#d9771c"/><g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g></svg>
@@ -232,88 +216,51 @@
     <section class="section menu" id="cardapio">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow reveal" data-reveal="up">Cardápio Prime</p>
+          <p class="eyebrow reveal" data-reveal="up">Nosso Cardápio</p>
           <h2 class="section-title" data-split="words">Escolha o seu <span class="text-fire">sabor favorito</span></h2>
-          <p class="section-sub reveal" data-reveal="blur">Massa de longa fermentação, molho de tomates italianos e queijos selecionados. Tudo assado a 450°C no forno a lenha.</p>
+          <p class="section-sub reveal" data-reveal="blur">Pizzas quadradas de massa artesanal e borda alta, bem recheadas do jeito Dom Fornelli.</p>
         </header>
 
         <div class="tabs reveal" data-reveal="up" role="tablist" aria-label="Categorias do cardápio">
           <span class="tabs__indicator" aria-hidden="true"></span>
-          <button class="tabs__btn is-active" role="tab" aria-selected="true" data-cat="pizzas">Pizzas</button>
+          <button class="tabs__btn is-active" role="tab" aria-selected="true" data-cat="todas">Todas</button>
+          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="classicas">Clássicas</button>
           <button class="tabs__btn" role="tab" aria-selected="false" data-cat="especiais">Especiais</button>
-          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="combos">Combos</button>
-          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="bebidas">Bebidas</button>
-          <button class="tabs__btn" role="tab" aria-selected="false" data-cat="sobremesas">Sobremesas</button>
         </div>
 
         <div class="menu__grid" data-menu-grid role="tabpanel" aria-live="polite"></div>
+        <p class="menu__note reveal" data-reveal="blur">Sabores sem preço no site: consulte o valor pelo WhatsApp. Bebidas e outros itens também pelo WhatsApp.</p>
       </div>
     </section>
 
-    <!-- ============ PROMOÇÃO ============ -->
+    <!-- ============ PROMOÇÕES ============ -->
     <section class="section promo-section" id="promocoes">
       <div class="container">
         <article class="promo reveal" data-reveal="zoom">
           <div class="promo__border" aria-hidden="true"></div>
           <canvas class="promo__sparks" aria-hidden="true"></canvas>
           <div class="promo__content">
-            <span class="promo__tag">Promoção Especial!</span>
-            <h2 class="promo__title" data-split="words">Pizza Grande <span class="promo__plus">+</span> Refrigerante 2L</h2>
-            <p class="promo__desc reveal" data-reveal="blur">Qualquer sabor tradicional, 8 fatias, com um refrigerante 2L bem gelado. Válido para delivery e retirada.</p>
+            <span class="promo__tag">Ofertas Relâmpago!</span>
+            <h2 class="promo__title" data-split="words">Toda semana tem <span class="promo__plus">oferta</span> no nosso Instagram</h2>
+            <p class="promo__desc reveal" data-reveal="blur">Na Black Friday, cada pizza saiu com desconto por tempo limitado. Siga <strong>@pizzariadomfornelli</strong> e ative as notificações para não perder a próxima.</p>
             <div class="promo__price reveal" data-reveal="pop" style="--delay:.3s">
-              <small>Por apenas:</small>
-              <span class="promo__value"><em>R$</em> 59<sup>,90</sup></span>
-              <s class="promo__old">De R$ 72,80</s>
+              <small>Na Black Friday foram</small>
+              <span class="promo__value"><em>R$</em> 10<sup>OFF</sup></span>
+              <span class="promo__old">em cada pizza · oferta encerrada em 27/11</span>
             </div>
-            <div class="promo__timer reveal" data-reveal="up" style="--delay:.45s" aria-label="Tempo restante da promoção">
-              <span>Termina em</span>
-              <div class="timer" data-countdown>
-                <b data-h>00</b><i>:</i><b data-m>00</b><i>:</i><b data-s>00</b>
-              </div>
+            <div class="promo__ctas reveal" data-reveal="up" style="--delay:.5s">
+              <a class="btn btn--primary btn--lg btn--magnetic" href="https://www.instagram.com/pizzariadomfornelli/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg> Ver ofertas no Instagram</a>
             </div>
-            <button class="btn btn--primary btn--lg btn--magnetic promo__cta reveal" data-reveal="up" style="--delay:.6s" data-add="combo-prime">
-              <svg class="ico"><use href="#i-cart"/></svg> Quero essa promoção
-            </button>
           </div>
           <div class="promo__visual" data-parallax-mouse>
             <div class="promo__halo"></div>
-            <img class="promo__pizza" src="assets/img/hero-pizza.webp" alt="" loading="lazy" decoding="async" width="1600" height="824" />
-            <svg class="promo__bottle" viewBox="0 0 120 320" aria-label="Refrigerante 2 litros" role="img">
-              <defs>
-                <linearGradient id="gBottle" x1="0" x2="1"><stop offset="0" stop-color="#1a0503"/><stop offset=".25" stop-color="#5a1408"/><stop offset=".5" stop-color="#2a0804"/><stop offset=".8" stop-color="#140302"/><stop offset="1" stop-color="#3b0d06"/></linearGradient>
-                <linearGradient id="gLabel" x1="0" x2="1"><stop offset="0" stop-color="#8f0d08"/><stop offset=".45" stop-color="#e3261b"/><stop offset="1" stop-color="#7a0905"/></linearGradient>
-                <linearGradient id="gGloss" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              </defs>
-              <rect x="44" y="4" width="32" height="18" rx="4" fill="#c4130b"/>
-              <rect x="44" y="9" width="32" height="2" fill="#7d0905"/><rect x="44" y="14" width="32" height="2" fill="#7d0905"/>
-              <path d="M48 22h24v18c0 14 30 26 30 58v196c0 12-8 20-20 20H38c-12 0-20-8-20-20V98c0-32 30-44 30-58V22Z" fill="url(#gBottle)"/>
-              <path d="M18 132h84v76H18z" fill="url(#gLabel)"/>
-              <text x="60" y="168" text-anchor="middle" font-family="Kaushan Script, cursive" font-size="26" fill="#fff">Prime</text>
-              <text x="60" y="192" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="12" fill="#ffd9a0" letter-spacing="2">REFRI 2L</text>
-              <path d="M30 60c-6 14-6 220 0 236" stroke="url(#gGloss)" stroke-width="8" fill="none" opacity=".7"/>
-              <g fill="#fff" opacity=".55"><circle cx="40" cy="240" r="2"/><circle cx="70" cy="262" r="1.5"/><circle cx="84" cy="228" r="2.2"/><circle cx="52" cy="280" r="1.4"/><circle cx="78" cy="110" r="1.6"/></g>
-            </svg>
+            <img class="promo__pizza" src="assets/img/pizza-calabresa.webp" alt="Pizza quadrada de calabresa com cebola roxa" loading="lazy" decoding="async" width="660" height="396" />
             <div class="promo__bubbles"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </div>
         </article>
 
-        <div class="mini-promos reveal-group" data-stagger>
-          <article class="mini-promo">
-            <span class="mini-promo__day">Terça</span>
-            <h3>Terça em Dobro</h3>
-            <p>Na compra de uma pizza grande, a segunda sai pela metade do preço.</p>
-          </article>
-          <article class="mini-promo">
-            <span class="mini-promo__day">Quinta</span>
-            <h3>Borda Recheada Grátis</h3>
-            <p>Catupiry ou cheddar na borda, sem custo, em qualquer pizza.</p>
-          </article>
-          <article class="mini-promo">
-            <span class="mini-promo__day">Domingo</span>
-            <h3>Combo Família</h3>
-            <p>2 pizzas grandes + refri 2L por R$ 109,90. Perfeito para reunir todo mundo.</p>
-          </article>
-        </div>
+        <h3 class="past-title reveal" data-reveal="up">Como foi a Black Friday Dom Fornelli <span>· encerrada em 27/11</span></h3>
+        <div class="past-offers reveal-group" data-stagger data-past-offers></div>
       </div>
     </section>
 
@@ -322,26 +269,26 @@
       <div class="container about__grid">
         <figure class="about__media reveal" data-reveal="left">
           <div class="about__frame" data-tilt>
-            <img src="assets/img/oven-pizza.webp" alt="Pizza saindo do forno de pedra a lenha em uma pá de madeira" loading="lazy" decoding="async" width="861" height="556" data-speed="-0.06" />
-            <span class="about__flames" aria-hidden="true"></span>
+            <img src="assets/img/fachada.webp" alt="Fachada da Pizzaria Dom Fornelli à noite, com o letreiro iluminado" loading="lazy" decoding="async" width="864" height="636" data-speed="-0.06" />
           </div>
-          <figcaption class="about__chip glass"><svg class="ico"><use href="#i-flame"/></svg> Forno a lenha · 450°C</figcaption>
+          <img class="about__float" src="assets/img/pizza-queijo.webp" alt="" loading="lazy" decoding="async" width="820" height="690" />
+          <figcaption class="about__chip glass"><svg class="ico"><use href="#i-pin"/></svg> Av. São Judas Tadeu, 426</figcaption>
         </figure>
         <div class="about__content">
-          <p class="script-kicker reveal" data-reveal="up">Sobre a Pizza Prime <svg class="ico heart-beat"><use href="#i-heart"/></svg></p>
+          <p class="script-kicker reveal" data-reveal="up">Sobre a Dom Fornelli <svg class="ico heart-beat"><use href="#i-heart"/></svg></p>
           <h2 class="section-title section-title--left" data-split="words">Mais que uma pizza, <span class="text-fire">uma experiência!</span></h2>
-          <p class="reveal" data-reveal="blur">Aqui na Pizza Prime, cada pizza é feita com ingredientes de alta qualidade, massa artesanal descansada por 48 horas e muito amor, para você e sua família aproveitarem o melhor sabor.</p>
-          <p class="reveal" data-reveal="blur" style="--delay:.1s">Nascemos em Araguaína com uma ideia simples: tratar a pizza como alta gastronomia, sem perder o calor de uma noite com quem você gosta.</p>
+          <p class="reveal" data-reveal="blur">Aqui na Dom Fornelli, cada pizza é feita com ingredientes de alta qualidade, massa artesanal e muito amor, para você e sua família aproveitarem o melhor sabor.</p>
           <ul class="stats reveal-group" data-stagger>
-            <li><strong data-count="12">0</strong><span>anos de forno</span></li>
-            <li><strong data-count="48" data-suffix="h">0</strong><span>de fermentação</span></li>
-            <li><strong data-count="150" data-suffix="k+">0</strong><span>pizzas entregues</span></li>
+            <li><strong data-count="4.9" data-decimals="1">0</strong><span>nota no Google</span></li>
+            <li><strong data-count="120">0</strong><span>avaliações</span></li>
+            <li><strong>R$ 20–80</strong><span>por pessoa</span></li>
           </ul>
           <div class="about__pillars reveal-group" data-stagger>
-            <div class="pillar"><svg class="ico"><use href="#i-chef"/></svg><span>Pizzaiolos certificados</span></div>
-            <div class="pillar"><svg class="ico"><use href="#i-leaf"/></svg><span>Ingredientes frescos</span></div>
+            <div class="pillar"><svg class="ico"><use href="#i-star"/></svg><span>Espaço privativo para eventos</span></div>
+            <div class="pillar"><svg class="ico"><use href="#i-leaf"/></svg><span>Opções vegetarianas</span></div>
+            <div class="pillar"><svg class="ico"><use href="#i-chef"/></svg><span>Pratos para happy hour</span></div>
           </div>
-          <a href="#avaliacoes" class="btn btn--primary reveal" data-reveal="up">Saiba Mais <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+          <a href="#contato" class="btn btn--primary reveal" data-reveal="up">Saiba Mais <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -352,22 +299,31 @@
         <header class="section-head">
           <p class="eyebrow reveal" data-reveal="up">Avaliações</p>
           <h2 class="section-title" data-split="words">Quem prova, <span class="text-fire">volta sempre</span></h2>
-          <div class="rating reveal" data-reveal="pop">
+        </header>
+        <div class="gscore reveal" data-reveal="zoom">
+          <div class="gscore__main">
             <strong data-count="4.9" data-decimals="1">0</strong>
-            <div>
-              <span class="rating__stars"><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg></span>
-              <small>média de 2.300+ avaliações</small>
+            <span class="rating__stars"><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg><svg class="ico"><use href="#i-star-fill"/></svg></span>
+            <small><span data-count="120">0</span> avaliações no Google</small>
+          </div>
+          <div class="gscore__side">
+            <p>O que os clientes destacam no Google:</p>
+            <ul class="chips">
+              <li>Pratos para happy hour</li>
+              <li>Espaço privativo para eventos</li>
+              <li>Opções vegetarianas</li>
+              <li>R$ 20–80 por pessoa</li>
+            </ul>
+            <div class="gscore__ctas">
+              <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria%20Dom%20Fornelli%20Aragua%C3%ADna" target="_blank" rel="noopener">Ler avaliações no Google <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria%20Dom%20Fornelli%20Aragua%C3%ADna" target="_blank" rel="noopener"><svg class="ico"><use href="#i-star"/></svg> Deixar sua avaliação</a>
             </div>
           </div>
-        </header>
-      </div>
-      <div class="marquee reveal" data-reveal="up" data-reviews>
-        <div class="marquee__row" data-row="0"></div>
-        <div class="marquee__row marquee__row--reverse" data-row="1"></div>
+        </div>
       </div>
     </section>
 
-    <!-- ============ CONTATO + NEWSLETTER ============ -->
+    <!-- ============ CONTATO ============ -->
     <section class="section contact" id="contato">
       <div class="container contact__grid">
         <div class="contact__info">
@@ -376,44 +332,35 @@
           <ul class="contact__list reveal-group" data-stagger>
             <li class="contact__item glass">
               <span class="contact__icon"><svg class="ico"><use href="#i-pin"/></svg></span>
-              <div><strong>Endereço</strong><span>Av. Cônego João Lima, 1500 — Centro, Araguaína - TO</span></div>
+              <div><strong>Endereço</strong><span>Av. São Judas Tadeu, 426 — Quadra 60, Lote 450, São Miguel, Araguaína - TO, 77817-210</span><a class="contact__link" href="https://www.google.com/maps/search/?api=1&amp;query=Av.%20S%C3%A3o%20Judas%20Tadeu%2C%20426%2C%20Aragua%C3%ADna%20-%20TO" target="_blank" rel="noopener">Ver rotas →</a></div>
             </li>
             <li class="contact__item glass">
-              <span class="contact__icon"><svg class="ico"><use href="#i-phone"/></svg></span>
-              <div><strong>Telefone / WhatsApp</strong><a href="tel:+5563992345678">(63) 99234-5678</a></div>
+              <span class="contact__icon"><svg class="ico"><use href="#i-whatsapp"/></svg></span>
+              <div><strong>WhatsApp</strong><a href="https://wa.me/5563991309572" target="_blank" rel="noopener">(63) 99130-9572</a></div>
             </li>
             <li class="contact__item glass">
               <span class="contact__icon"><svg class="ico"><use href="#i-clock"/></svg></span>
-              <div><strong>Horário</strong><span>Ter a Dom · 18h às 23h30</span><em class="open-status" data-open-status></em></div>
+              <div><strong>Horário</strong><span>Abrimos às 19h</span><a class="contact__link" href="https://www.google.com/maps/search/?api=1&amp;query=Pizzaria%20Dom%20Fornelli%20Aragua%C3%ADna" target="_blank" rel="noopener">Dias de funcionamento no Google →</a></div>
             </li>
           </ul>
           <div class="map reveal" data-reveal="up">
-            <iframe title="Mapa: Araguaína - TO" src="https://maps.google.com/maps?q=Aragua%C3%ADna%20TO&z=13&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <iframe title="Mapa: Pizzaria Dom Fornelli" src="https://maps.google.com/maps?q=Av.%20S%C3%A3o%20Judas%20Tadeu%2C%20426%2C%20S%C3%A3o%20Miguel%2C%20Aragua%C3%ADna%20-%20TO&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
           </div>
         </div>
 
         <aside class="newsletter glass reveal" data-reveal="right">
           <div class="newsletter__glow" aria-hidden="true"></div>
           <h3 class="newsletter__title"><svg class="ico newsletter__plane"><use href="#i-send"/></svg> Fique por dentro!</h3>
-          <p>Receba nossas promoções e novidades em primeira mão — e ganhe <strong>10% OFF</strong> no primeiro pedido.</p>
-          <form class="newsletter__form" novalidate data-newsletter>
-            <label class="sr-only" for="nl-email">Seu e-mail</label>
-            <input id="nl-email" type="email" name="email" placeholder="Seu e-mail aqui..." autocomplete="email" required />
-            <button class="btn btn--primary btn--sm" type="submit"><span>Inscrever-se</span> <svg class="ico ico--arrow"><use href="#i-arrow"/></svg></button>
-            <p class="newsletter__msg" role="status" aria-live="polite"></p>
-          </form>
-          <div class="newsletter__success" aria-hidden="true">
-            <svg viewBox="0 0 52 52" class="checkmark"><circle cx="26" cy="26" r="24" fill="none"/><path fill="none" d="m14 27 8 8 16-17"/></svg>
-            <strong>Inscrição confirmada!</strong>
-            <span>Seu cupom <b>PRIME10</b> chega no seu e-mail.</span>
+          <p>Receba nossas promoções e novidades: as ofertas relâmpago saem primeiro no Instagram.</p>
+          <div class="newsletter__actions">
+            <a class="btn btn--primary btn--block" href="https://www.instagram.com/pizzariadomfornelli/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg> Seguir @pizzariadomfornelli</a>
+            <a class="btn btn--ghost btn--block" href="https://wa.me/5563991309572" target="_blank" rel="noopener"><svg class="ico"><use href="#i-whatsapp"/></svg> Chamar no WhatsApp</a>
           </div>
           <div class="social">
             <span>Siga-nos nas redes:</span>
             <div class="social__list">
-              <a href="#" class="icon-btn" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
-              <a href="#" class="icon-btn" aria-label="Facebook"><svg class="ico"><use href="#i-facebook"/></svg></a>
-              <a href="https://wa.me/5563992345678" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
-              <a href="#" class="icon-btn" aria-label="YouTube"><svg class="ico"><use href="#i-youtube"/></svg></a>
+              <a href="https://www.instagram.com/pizzariadomfornelli/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+              <a href="https://wa.me/5563991309572" target="_blank" rel="noopener" class="icon-btn" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
             </div>
           </div>
         </aside>
@@ -425,25 +372,28 @@
   <footer class="footer">
     <div class="footer__line" aria-hidden="true"></div>
     <div class="container footer__inner">
-      <a href="#inicio" class="logo logo--sm" aria-label="Pizza Prime — voltar ao início">
-        <svg class="logo__icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 14C24 2 46 4 60 18L28 60Z" fill="url(#lgCheese)"/><path d="M6 14C24 2 46 4 60 18l-4 4C43 10 25 8 10 18Z" fill="url(#lgCrust)"/><g fill="#d42a1a"><circle cx="26" cy="22" r="5"/><circle cx="40" cy="22" r="4.4"/><circle cx="30" cy="36" r="4.6"/></g></svg>
-        <span class="logo__text">Pizza<br /><em>Prime</em></span>
+      <a href="#inicio" class="logo logo--sm" aria-label="Pizzaria Dom Fornelli — voltar ao início">
+        <img class="logo__icon" src="assets/img/logo-dom-fornelli.webp" alt="" width="160" height="149" loading="lazy" />
+        <span class="logo__text">Dom Fornelli<em>Pizzaria</em></span>
       </a>
-      <p class="footer__tagline">Sabor, qualidade e paixão por pizza!</p>
+      <p class="footer__tagline">Qualidade, sabor e tradição em cada detalhe!</p>
       <nav class="footer__nav" aria-label="Rodapé">
         <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#promocoes">Promoções</a><a href="#sobre">Sobre Nós</a><a href="#contato">Contato</a>
       </nav>
       <div class="footer__contact">
         <span><svg class="ico ico--red"><use href="#i-pin"/></svg> Araguaína - TO</span>
-        <a href="tel:+5563992345678"><svg class="ico ico--red"><use href="#i-phone"/></svg> (63) 99234-5678</a>
+        <a href="https://wa.me/5563991309572" target="_blank" rel="noopener"><svg class="ico ico--red"><use href="#i-phone"/></svg> (63) 99130-9572</a>
       </div>
-      <a class="icon-btn icon-btn--wa" href="https://wa.me/5563992345678" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
+      <div class="footer__social">
+        <a class="icon-btn" href="https://www.instagram.com/pizzariadomfornelli/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
+        <a class="icon-btn icon-btn--wa" href="https://wa.me/5563991309572" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-whatsapp"/></svg></a>
+      </div>
     </div>
-    <p class="footer__copy">© <span data-year></span> Pizza Prime. Todos os direitos reservados.</p>
+    <p class="footer__copy">© <span data-year></span> Pizzaria Dom Fornelli. Todos os direitos reservados.</p>
   </footer>
 
   <!-- ============ FLUTUANTES ============ -->
-  <a class="fab fab--wa" href="https://wa.me/5563992345678?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
+  <a class="fab fab--wa" href="https://wa.me/5563991309572?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp">
     <svg class="ico"><use href="#i-whatsapp"/></svg>
     <span class="fab__tooltip">Peça pelo WhatsApp!</span>
   </a>
@@ -463,12 +413,9 @@
       <h2><svg class="ico"><use href="#i-bag"/></svg> Seu pedido <span class="cart__count-label" data-cart-count-label></span></h2>
       <button class="icon-btn" type="button" data-close-cart aria-label="Fechar carrinho"><svg class="ico"><use href="#i-close"/></svg></button>
     </header>
-    <div class="cart__free" data-free-ship>
-      <p></p><span class="cart__free-bar"><i></i></span>
-    </div>
     <ul class="cart__items" data-cart-items></ul>
     <div class="cart__empty" data-cart-empty>
-      <svg viewBox="0 0 100 100" class="cart__empty-pizza" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 7"/><path d="M50 50 22 22a40 40 0 0 1 56 0Z" fill="currentColor" opacity=".25"/></svg>
+      <svg viewBox="0 0 100 100" class="cart__empty-pizza" aria-hidden="true"><rect x="14" y="14" width="72" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 7"/><path d="M50 50 14 14h72Z" fill="currentColor" opacity=".25"/></svg>
       <strong>Seu carrinho está vazio</strong>
       <span>Que tal começar por uma Calabresa?</span>
       <a href="#cardapio" class="btn btn--primary btn--sm" data-close-cart>Ver cardápio</a>
@@ -476,8 +423,8 @@
     <footer class="cart__foot">
       <dl class="cart__sum">
         <div><dt>Subtotal</dt><dd data-subtotal>R$ 0,00</dd></div>
-        <div><dt>Entrega</dt><dd data-delivery>R$ 0,00</dd></div>
-        <div class="cart__total"><dt>Total</dt><dd data-total>R$ 0,00</dd></div>
+        <div><dt>Entrega</dt><dd>Combinar no WhatsApp</dd></div>
+        <div class="cart__total"><dt>Total dos itens</dt><dd data-total>R$ 0,00</dd></div>
       </dl>
       <button class="btn btn--primary btn--block btn--lg" type="button" data-checkout><svg class="ico"><use href="#i-whatsapp"/></svg> Finalizar pedido</button>
       <button class="cart__clear" type="button" data-clear-cart>Esvaziar carrinho</button>
