@@ -10,8 +10,7 @@
 
   const KEY = "domfornelli:cart";
   const byId = Object.fromEntries(menu.map((p) => [p.id, p]));
-  // só itens com preço entram no carrinho
-  let items = store.get(KEY, []).filter((it) => byId[it.id] && byId[it.id].price != null);
+  let items = store.get(KEY, []).filter((it) => byId[it.id]);
 
   const el = {
     root: document.documentElement,
@@ -24,7 +23,25 @@
   let lastFocus = null;
 
   const count = () => items.reduce((n, it) => n + it.qty, 0);
-  const subtotal = () => items.reduce((s, it) => s + byId[it.id].price * it.qty, 0);
+  const subtotal = () => items.reduce((s, it) => s + (byId[it.id].price || 0) * it.qty, 0);
+  const hasAskItems = () => items.some((it) => byId[it.id].price == null);
+  const lineTotal = (p, qty) => (p.price != null ? formatBRL(p.price * qty) : "preço a consultar");
+
+  /* Mensagem do pedido que vai pronta para o WhatsApp */
+  function orderMessage() {
+    const lines = items.map(({ id, qty }) => `• ${qty}x Pizza ${byId[id].name} — ${lineTotal(byId[id], qty)}`);
+    return [
+      "Olá, Dom Fornelli! 🍕 Quero pedir:",
+      "",
+      ...lines,
+      "",
+      `*Total dos itens: ${formatBRL(subtotal())}*${hasAskItems() ? " (+ sabores com preço a consultar)" : ""}`,
+      "",
+      "Entrega ou retirada: ",
+      "Endereço: ",
+      "Forma de pagamento: ",
+    ].join("\n");
+  }
 
   function save() { store.set(KEY, items); }
 
@@ -37,6 +54,8 @@
     });
     $(".fab--cart").classList.toggle("is-visible", n > 0);
     document.body.classList.toggle("has-cart", n > 0);
+    const tip = $(".fab--wa .fab__tooltip");
+    if (tip) tip.textContent = n > 0 ? `Enviar meu pedido (${n})` : "Peça pelo WhatsApp!";
   }
 
   function render() {
@@ -51,7 +70,7 @@
           <img class="cart-item__img" src="${thumbOf(p)}" alt="" width="64" height="64" loading="lazy" />
           <div>
             <div class="cart-item__name">Pizza ${escapeHTML(p.name)}</div>
-            <div class="cart-item__unit">${formatBRL(p.price)} cada</div>
+            <div class="cart-item__unit">${p.price != null ? `${formatBRL(p.price)} cada` : "Preço a consultar no WhatsApp"}</div>
             <div class="qty" role="group" aria-label="Quantidade de ${escapeHTML(p.name)}">
               <button type="button" data-qty="-1" aria-label="Diminuir"><svg class="ico"><use href="#i-minus"/></svg></button>
               <output>${qty}</output>
@@ -59,7 +78,7 @@
             </div>
           </div>
           <div class="cart-item__right">
-            <span class="cart-item__price">${formatBRL(p.price * qty)}</span>
+            <span class="cart-item__price ${p.price != null ? "" : "is-ask"}">${p.price != null ? formatBRL(p.price * qty) : "A consultar"}</span>
             <button type="button" class="cart-item__remove" data-remove aria-label="Remover ${escapeHTML(p.name)}"><svg class="ico"><use href="#i-trash"/></svg></button>
           </div>
         </li>`;
@@ -100,10 +119,6 @@
   function add(id, sourceEl) {
     const p = byId[id];
     if (!p) return;
-    if (p.price == null) { // sem preço: pergunta pelo WhatsApp
-      window.open(waLink(`Olá, Dom Fornelli! Qual o valor da pizza ${p.name}?`), "_blank", "noopener");
-      return;
-    }
     const found = items.find((it) => it.id === id);
     if (found) found.qty += 1; else items.push({ id, qty: 1 });
     save();
@@ -112,7 +127,7 @@
     document.body.classList.add("has-cart");
     fly(sourceEl, thumbOf(p)).then(() => updateBadges(true));
     if (env.reduced) updateBadges(true);
-    toast(`Pizza <b>${escapeHTML(p.name)}</b> adicionada ao pedido!`);
+    toast(`Pizza <b>${escapeHTML(p.name)}</b> adicionada! Envie pelo WhatsApp quando terminar.`);
   }
 
   function setQty(id, delta) {
@@ -146,23 +161,18 @@
 
   function checkout() {
     if (!items.length) return;
-    const lines = items.map(({ id, qty }) => `• ${qty}x Pizza ${byId[id].name} — ${formatBRL(byId[id].price * qty)}`);
-    const msg = [
-      "Olá, Dom Fornelli! 🍕 Quero fazer um pedido:",
-      "",
-      ...lines,
-      "",
-      `*Total dos itens: ${formatBRL(subtotal())}*`,
-      "",
-      "Entrega ou retirada: ",
-      "Endereço: ",
-      "Forma de pagamento: ",
-    ].join("\n");
-    window.open(waLink(msg), "_blank", "noopener");
+    window.open(waLink(orderMessage()), "_blank", "noopener");
   }
 
   /* ---------- Eventos ---------- */
   document.addEventListener("click", (e) => {
+    // Com sabores escolhidos, qualquer botão de WhatsApp do site já leva o pedido escrito
+    const wa = e.target.closest('a[href^="https://wa.me/"]');
+    if (wa) {
+      if (!wa.dataset.href) wa.dataset.href = wa.getAttribute("href");
+      wa.href = items.length ? waLink(orderMessage()) : wa.dataset.href;
+      return;
+    }
     const addBtn = e.target.closest("[data-add]");
     if (addBtn) { e.preventDefault(); add(addBtn.dataset.add, addBtn); return; }
     if (e.target.closest("[data-open-cart]")) { e.preventDefault(); open(); return; }

@@ -39,13 +39,9 @@
   function cardHTML(p, i) {
     const badge = p.badge ? `<span class="card__badge ${p.gold ? "card__badge--gold" : ""}">${escapeHTML(p.badge)}</span>` : "";
     const hasPrice = p.price != null;
-    const action = hasPrice
-      ? `<button class="btn btn--primary btn--sm card__add" type="button" data-add="${p.id}" aria-label="Adicionar ${escapeHTML(p.name)}">
+    const action = `<button class="btn btn--primary btn--sm card__add" type="button" data-add="${p.id}" aria-label="Adicionar ${escapeHTML(p.name)} ao pedido">
            <svg class="ico ico-plus"><use href="#i-plus"/></svg><svg class="ico ico-check"><use href="#i-check"/></svg>
            <span class="btn__label">Adicionar</span>
-         </button>`
-      : `<button class="btn btn--ghost btn--sm card__ask" type="button" data-add="${p.id}" aria-label="Consultar preço de ${escapeHTML(p.name)} no WhatsApp">
-           <svg class="ico"><use href="#i-whatsapp"/></svg><span class="btn__label">Consultar</span>
          </button>`;
     return `
       <article class="card is-entering" style="--i:${i}">
@@ -58,7 +54,7 @@
           <h3 class="card__title">${escapeHTML(p.name)}</h3>
           <p class="card__desc">${escapeHTML(p.desc)}</p>
           <div class="card__foot">
-            <span class="card__price ${hasPrice ? "" : "card__price--ask"}">${hasPrice ? priceHTML(p.price) : "Preço no WhatsApp"}</span>
+            <span class="card__price ${hasPrice ? "" : "card__price--ask"}">${hasPrice ? priceHTML(p.price) : "Preço a consultar"}</span>
             ${action}
           </div>
         </div>
@@ -147,7 +143,7 @@
   /* Feedback visual no botão "Adicionar" / "+" (só itens com preço) */
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".card__add, .flavor__add");
-    if (!btn || byId[btn.dataset.add]?.price == null) return;
+    if (!btn) return;
     const isCard = btn.classList.contains("card__add");
     const cls = isCard ? "is-success" : "is-added";
     btn.classList.add(cls);
